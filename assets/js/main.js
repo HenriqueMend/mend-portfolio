@@ -93,43 +93,4 @@
     });
     el.addEventListener('pointerleave', () => { target.style.transform = ''; });
   });
-
-  /* ---------- O cursor que desenha: [data-draw] ---------- */
-  const zones = [...document.querySelectorAll('[data-draw]')];
-  if (zones.length && finePointer) {
-    const cv = document.createElement('canvas');
-    cv.className = 'draw-layer'; cv.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(cv);
-    const ctx = cv.getContext('2d');
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    size(); addEventListener('resize', size);
-    const coral = getComputedStyle(root).getPropertyValue('--coral').trim() || '#e77c5c';
-    let pts = [];
-    const LIFE = 900;
-    addEventListener('pointermove', e => {
-      const inZone = zones.some(z => { const r = z.getBoundingClientRect(); return e.clientY >= r.top && e.clientY <= r.bottom && e.clientX >= r.left && e.clientX <= r.right; });
-      const overUI = e.target.closest && e.target.closest('a, button, input, textarea, select, label, .toolbox__stage');
-      if (inZone && !overUI) pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-      else if (pts.length) pts.push(null); // quebra o traço
-    }, { passive: true });
-    addEventListener('scroll', () => { pts = []; }, { passive: true });
-    const draw = () => {
-      const now = performance.now();
-      pts = pts.filter(p => p === null || now - p.t < LIFE);
-      while (pts.length && pts[0] === null) pts.shift();
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = coral;
-      for (let i = 1; i < pts.length; i++) {
-        const a = pts[i - 1], b = pts[i];
-        if (!a || !b) continue;
-        const life = 1 - (now - b.t) / LIFE;
-        ctx.globalAlpha = Math.max(0, life) * .9;
-        ctx.lineWidth = 1 + life * 4;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-      requestAnimationFrame(draw);
-    };
-    draw();
-  }
 })();

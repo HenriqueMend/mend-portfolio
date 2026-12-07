@@ -20,7 +20,7 @@ assets/
   css/tokens.css      ← cores, tipografia, espaços (gerado do design system)
   css/components.css  ← botões, títulos em par, etiquetas, molduras, campos…
   css/site.css        ← layout das páginas
-  js/main.js          ← comum: menu, header, revelações, paralaxe, cursor que desenha
+  js/main.js          ← comum: menu, header, revelações, paralaxe
   js/home.js          ← landing: logo que segue o mouse, física das ferramentas, paleta
   js/trabalhos.js     ← camadas e trilho lateral
   js/contato.js       ← validação e envio do formulário
