@@ -1,0 +1,57 @@
+/* MEND — tokens (gerado a partir de tokens.json do design system) */
+:root, [data-theme="creme"] {
+  --surface: #f5f2eb;
+  --surface-shard: #f3e9d3;
+  --surface-raised: #fbfaf6;
+  --ink: #202124;
+  --ink-muted: #55565a;
+  --ink-fixed: #202124;
+  --line: #d9d4c7;
+  --accent-text: #b4492c;
+  --coral: #e77c5c;
+  --mustard: #e6b84a;
+  --mauve: #b16662;
+  --navy: #34336f;
+  --sage: #8a998a;
+  --on-coral: #202124;
+  --on-mustard: #202124;
+  --focus: #34336f;
+  --shadow-navy: rgba(52, 51, 111, 0.3);
+  --shadow-offset-sm: 5px 5px 0 rgba(52, 51, 111, 0.3);
+  --shadow-offset: 12px 12px 0 rgba(52, 51, 111, 0.3);
+  --shadow-coral: 5px 5px 0 #e77c5c;
+}
+[data-theme="grafite"] {
+  --surface: #202124;
+  --surface-shard: #2d2e30;
+  --surface-raised: #292a2d;
+  --ink: #f5f2eb;
+  --ink-muted: #b9b6ae;
+  --line: #3e3f43;
+  --accent-text: #e77c5c;
+  --focus: #e6b84a;
+  --shadow-navy: rgba(12, 12, 28, 0.6);
+  --shadow-offset-sm: 5px 5px 0 rgba(12, 12, 28, 0.6);
+  --shadow-offset: 12px 12px 0 rgba(12, 12, 28, 0.6);
+}
+:root {
+  --font-sans: "Outfit", "Gilroy", system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-40: 160px;
+  --radius-0: 0px;
+  --radius-xs: 2px;
+  --chamfer-sm: 10px;
+  --chamfer-md: 24px;
+  --chamfer-lg: 56px;
+  --offset-sm: 5px;
+  --offset-md: 12px;
+  --offset-lg: 20px;
+}

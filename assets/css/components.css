@@ -1,0 +1,168 @@
+/* =========================================================
+   MEND — componentes
+   Usa os tokens definidos em tokens.css (cores, tipo, espaço).
+   Prefixo: .mend-
+   ========================================================= */
+
+/* ---------- Título em par (assinatura tipográfica da marca) ----------
+   Palavra forte em ExtraBold + complemento em Light, caixa alta.
+   <h2 class="mend-title"><b>Painel</b> <span>semântico</span></h2>      */
+.mend-title {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: .95;
+  letter-spacing: -.02em;
+  margin: 0;
+  color: var(--ink);
+}
+.mend-title b { font-weight: 800; display: block; }
+.mend-title span { font-weight: 300; color: var(--accent-text); display: block; letter-spacing: 0; }
+.mend-title--inline b, .mend-title--inline span { display: inline; }
+.mend-title--sm { font-size: clamp(28px, 3.4vw, 40px); }
+
+/* ---------- Sobretítulo ---------- */
+.mend-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px; line-height: 1; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--ink-muted);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.mend-eyebrow::before {
+  content: ""; width: 22px; height: 8px; background: var(--coral);
+  clip-path: polygon(0 60%, 70% 0, 100% 15%, 30% 100%);
+}
+
+/* ---------- Botão ----------
+   Retângulo reto com sombra deslocada sólida (nunca desfocada).        */
+.mend-btn {
+  --btn-bg: var(--ink); --btn-fg: var(--surface); --btn-shadow: var(--coral);
+  position: relative; display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  padding: 16px 24px; border: 2px solid var(--btn-bg); border-radius: 0;
+  background: var(--btn-bg); color: var(--btn-fg); cursor: pointer;
+  box-shadow: 5px 5px 0 var(--btn-shadow);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1.2), box-shadow .25s cubic-bezier(.2,.8,.2,1.2);
+}
+.mend-btn:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--btn-shadow); }
+.mend-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--btn-shadow); }
+.mend-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.mend-btn .mend-btn__arrow { transition: transform .25s; }
+.mend-btn:hover .mend-btn__arrow { transform: translateX(4px) rotate(-8deg); }
+.mend-btn--accent { --btn-bg: var(--coral); --btn-fg: var(--on-coral); --btn-shadow: var(--ink); }
+.mend-btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); --btn-shadow: var(--mustard); border-color: var(--ink); }
+.mend-btn[disabled] { opacity: .5; pointer-events: none; }
+
+/* ---------- Etiqueta (habilidades, categorias) ----------
+   Forma recortada irregular, como os rótulos de cor da prancha.        */
+.mend-tag {
+  --tag-bg: var(--mustard); --tag-fg: var(--on-mustard);
+  display: inline-block; font-family: var(--font-sans);
+  font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: 9px 16px 9px 14px; background: var(--tag-bg); color: var(--tag-fg);
+  clip-path: polygon(3% 8%, 92% 0, 100% 46%, 95% 100%, 8% 92%, 0 55%);
+}
+.mend-tag--coral { --tag-bg: var(--coral); --tag-fg: var(--on-coral); }
+.mend-tag--sage { --tag-bg: var(--sage); --tag-fg: var(--ink-fixed); }
+.mend-tag--ink { --tag-bg: var(--ink); --tag-fg: var(--surface); }
+.mend-tag--line { --tag-bg: var(--surface-shard); --tag-fg: var(--ink); }
+
+/* ---------- Moldura chanfrada com sombra deslocada ----------
+   Para fotos, peças e cards. O filtro drop-shadow respeita o recorte.   */
+.mend-frame { position: relative; filter: drop-shadow(var(--offset-x, 12px) var(--offset-y, 12px) 0 var(--shadow-navy)); }
+.mend-frame__inner {
+  position: relative; overflow: hidden; background: var(--surface-shard);
+  clip-path: polygon(var(--chamfer-md) 0, 100% 0, 100% calc(100% - var(--chamfer-lg)), calc(100% - var(--chamfer-lg)) 100%, 0 100%, 0 var(--chamfer-md));
+}
+.mend-frame__inner img, .mend-frame__inner video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mend-frame--coral { --shadow-navy: var(--coral); }
+.mend-frame--mustard { --shadow-navy: var(--mustard); }
+
+/* ---------- Card de trabalho ---------- */
+.mend-work {
+  display: grid; gap: 18px; text-decoration: none; color: inherit;
+}
+.mend-work__media { aspect-ratio: 4 / 3; }
+.mend-work__media .mend-frame__inner { height: 100%; display: grid; place-items: center; }
+.mend-work__meta { display: flex; align-items: baseline; gap: 14px; }
+.mend-work__num { font-weight: 800; font-size: 14px; color: var(--accent-text); letter-spacing: .1em; }
+.mend-work__name { font-weight: 800; font-size: 26px; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; }
+.mend-work__kind { font-weight: 300; font-size: 15px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .08em; }
+.mend-work .mend-frame { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.mend-work:hover .mend-frame { transform: translate(-4px, -6px) rotate(-1deg); }
+.mend-work:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+
+/* ---------- Campo de formulário ---------- */
+.mend-field { display: grid; gap: 8px; font-family: var(--font-sans); }
+.mend-field__label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.mend-field__input {
+  font: inherit; font-size: 18px; font-weight: 400; color: var(--ink);
+  background: var(--surface-raised); border: 2px solid var(--ink); border-radius: 0;
+  padding: 14px 16px; width: 100%; box-sizing: border-box;
+  box-shadow: 0 0 0 var(--coral); transition: box-shadow .2s, transform .2s;
+}
+.mend-field__input::placeholder { color: var(--ink-muted); }
+.mend-field__input:focus { outline: none; box-shadow: 6px 6px 0 var(--coral); transform: translate(-2px, -2px); }
+.mend-field__input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+textarea.mend-field__input { min-height: 160px; resize: vertical; }
+.mend-field__hint { font-size: 13px; color: var(--ink-muted); }
+.mend-field--error .mend-field__input { border-color: var(--accent-text); }
+.mend-field--error .mend-field__hint { color: var(--accent-text); font-weight: 600; }
+
+/* ---------- Faixa corrida (marquee) ---------- */
+.mend-marquee {
+  overflow: hidden; background: var(--coral); color: var(--on-coral);
+  padding: 18px 0; transform: rotate(-2deg); margin: 0 -4vw;
+  border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+}
+.mend-marquee__track { display: flex; width: max-content; animation: mend-marquee 28s linear infinite; }
+.mend-marquee__item {
+  display: inline-flex; align-items: center; gap: 28px; padding-right: 28px;
+  font-family: var(--font-sans); font-weight: 800; font-size: clamp(22px, 3vw, 36px);
+  text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap;
+}
+.mend-marquee__item i { font-style: normal; font-weight: 300; }
+.mend-marquee__dot { width: 18px; height: 18px; background: var(--ink); clip-path: polygon(20% 0, 100% 30%, 80% 100%, 0 70%); }
+.mend-marquee--ink { background: var(--ink); color: var(--surface); }
+.mend-marquee--ink .mend-marquee__dot { background: var(--coral); }
+.mend-marquee--reverse .mend-marquee__track { animation-direction: reverse; }
+@keyframes mend-marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Fragmento (shape decorativo) ----------
+   Polígono irregular + cópia deslocada em azul-marinho a 30%.           */
+.mend-shard { position: absolute; pointer-events: none; }
+.mend-shard svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mend-shard .s-shadow { fill: var(--shadow-navy); }
+.mend-shard .s-coral { fill: var(--coral); }
+.mend-shard .s-mustard { fill: var(--mustard); }
+.mend-shard .s-mauve { fill: var(--mauve); }
+.mend-shard .s-sage { fill: var(--sage); }
+.mend-shard .s-ink { fill: var(--ink); }
+.mend-shard .s-paper { fill: var(--surface-shard); }
+
+/* ---------- Navegação ---------- */
+.mend-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  font-family: var(--font-sans); padding: 18px clamp(20px, 4vw, 56px);
+}
+.mend-nav__brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.mend-nav__brand svg { height: 34px; width: auto; }
+.mend-nav__links { display: flex; gap: clamp(14px, 2.4vw, 36px); list-style: none; margin: 0; padding: 0; }
+.mend-nav__links a {
+  position: relative; color: var(--ink); text-decoration: none;
+  font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 6px 0;
+}
+.mend-nav__links a::after {
+  content: ""; position: absolute; left: -4px; right: -4px; bottom: 0; height: 7px;
+  background: var(--coral); transform: scaleX(0) skewX(-20deg); transform-origin: left;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1); z-index: -1;
+}
+.mend-nav__links a:hover::after, .mend-nav__links a[aria-current="page"]::after { transform: scaleX(1) skewX(-20deg); }
+.mend-nav__links a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mend-marquee__track { animation: none; }
+  .mend-btn, .mend-work .mend-frame, .mend-field__input { transition: none; }
+}
