@@ -388,3 +388,24 @@ a { color: inherit; }
 /* símbolo no espaço da foto */
 .photo-placeholder .p-hand { fill: var(--ink-fixed); }
 .photo-placeholder .p-pencil { fill: #f5f2eb; }
+
+/* ---------- Grafismos das áreas (cards de habilidades) ---------- */
+.skill__icon { position: absolute; right: -24px; top: -40px; width: 132px; transform: translateZ(50px) rotate(var(--sr, 6deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1.2); pointer-events: none; }
+.skill__icon svg { display: block; width: 100%; height: auto; overflow: visible; animation: icon-float 6s ease-in-out infinite alternate; animation-delay: var(--fd, 0s); }
+.skill:hover .skill__icon { transform: translateZ(70px) rotate(calc(var(--sr, 6deg) * -1.4)) scale(1.14); }
+.skill__icon .ic-shadow { fill: var(--navy); opacity: .3; }
+.skill__icon .ic-coral { fill: var(--coral); }
+.skill__icon .ic-mustard { fill: var(--mustard); }
+.skill__icon .ic-mauve { fill: var(--mauve); }
+.skill__icon .ic-sage { fill: var(--sage); }
+.skill__icon .ic-ink { fill: var(--ink-fixed); }
+.skill__icon .ic-cream { fill: #f5f2eb; }
+.skill__icon .ic-crack { fill: var(--surface-raised); }
+.skill h3 { padding-right: 70px; }
+@keyframes icon-float { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(-3px, -7px) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .skill__icon svg { animation: none; } }
+
+/* ---------- Foto ---------- */
+.about__photo .mend-frame__inner img { object-position: 50% 18%; }
+.about__quote { margin: 0; padding-left: 22px; border-left: 0; position: relative; font-size: 19px; line-height: 1.55; font-weight: 300; max-width: 58ch; }
+.about__quote::before { content: ""; position: absolute; left: 0; top: .35em; width: 8px; height: calc(100% - .7em); background: var(--coral); clip-path: polygon(0 0, 100% 6%, 100% 100%, 0 94%); }
